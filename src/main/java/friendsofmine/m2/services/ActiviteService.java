@@ -49,9 +49,6 @@ public class ActiviteService {
 
         activites.forEach(activiteList::add);
 
-        activiteList.sort(Comparator.comparing(Activite::getTitre)); // pas très malin...
-        // Plus loin, on verra qu'on peut requêter et trier en même temps
-
         return activiteList;
     }
 
