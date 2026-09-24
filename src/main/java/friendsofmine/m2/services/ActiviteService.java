@@ -8,6 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+
 @Service
 @Transactional
 public class ActiviteService {
@@ -38,6 +41,18 @@ public class ActiviteService {
 
     public long countActivite() {
         return activiteRepository.count();
+    }
+
+    public ArrayList<Activite> findAllActivites() {
+        Iterable<Activite> activites = activiteRepository.findAll();
+        ArrayList<Activite> activiteList = new ArrayList<>();
+
+        activites.forEach(activiteList::add);
+
+        activiteList.sort(Comparator.comparing(Activite::getTitre)); // pas très malin...
+        // Plus loin, on verra qu'on peut requêter et trier en même temps
+
+        return activiteList;
     }
 
     public ActiviteRepository getActiviteRepository() {
