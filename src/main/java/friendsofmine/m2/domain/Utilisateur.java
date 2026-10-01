@@ -17,6 +17,9 @@ public class Utilisateur {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
+    @Version
+    private Long version;
+
     @NotNull @Size(min = 1)
     private String nom;
 
@@ -88,5 +91,9 @@ public class Utilisateur {
 
     public Long getId() {
         return id;
+    }
+
+    public Long getVersion() {
+        return version;
     }
 }
