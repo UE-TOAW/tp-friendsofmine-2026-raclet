@@ -29,7 +29,7 @@ public class Utilisateur {
     @NotNull @Pattern(regexp = "^[MF]{1}$")
     private String sexe;
 
-    @OneToMany(mappedBy = "responsable", cascade = CascadeType.ALL)     @JsonIgnore
+    @OneToMany(mappedBy = "responsable", cascade = { CascadeType.PERSIST , CascadeType.MERGE })   @JsonIgnore
     private Collection<Activite> activites = new ArrayList<>();
 
     public Utilisateur() {}
