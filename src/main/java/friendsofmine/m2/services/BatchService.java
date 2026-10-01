@@ -5,7 +5,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-@Service
+// @Service
 public class BatchService {
 
     private final Utilisateur u1, u2, u3;
