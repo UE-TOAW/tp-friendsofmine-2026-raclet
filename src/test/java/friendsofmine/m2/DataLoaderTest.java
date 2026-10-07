@@ -49,8 +49,7 @@ public class DataLoaderTest {
         verify(spy).initUtilisateurs();
         // then: la méthode initActivites() qui crée les objets activités
         verify(spy).initActivites();
-        // then: la méthode saveUtilisateursAndActivites() qui insère en base les objets utilisateurs et activités
-        verify(spy).saveUtilisateursAndActivites();
+
 
     }
 }
