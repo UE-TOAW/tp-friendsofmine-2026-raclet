@@ -1,14 +1,14 @@
 package friendsofmine.m2;
 
 import friendsofmine.m2.services.ActiviteService;
+import friendsofmine.m2.services.InscriptionService;
 import friendsofmine.m2.services.UtilisateurService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.ApplicationRunner;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.ApplicationRunner;
-
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.spy;
@@ -22,19 +22,19 @@ public class DataLoaderTest {
     private DataLoader dataLoader;
 
     @Mock
-    private ActiviteService activiteService;
+    private UtilisateurService utilisateurService;
 
     @Mock
-    private UtilisateurService utilisateurService;
+    private InscriptionService inscriptionService;
 
     @BeforeEach
     public void setUp() {
-        dataLoader = new DataLoader(activiteService, utilisateurService);
+        dataLoader = new DataLoader(utilisateurService, inscriptionService);
     }
 
     @Test
     public void testDataLoaderIsAnApplicationRunner(){
-        // un DataLoader peut être construit à partir d'un ActiviteService et d'un UtilisateurService
+        // un DataLoader peut être construit à partir d'un UtilisateurService et d'un InscriptionService
         assertThat(dataLoader, is(notNullValue()));
         // un DataLoader est un ApplicationRunner
         assertTrue(dataLoader instanceof ApplicationRunner);
@@ -49,7 +49,10 @@ public class DataLoaderTest {
         verify(spy).initUtilisateurs();
         // then: la méthode initActivites() qui crée les objets activités
         verify(spy).initActivites();
-
+        // then: la méthode initInscription() qui crée les objets inscriptions
+        verify(spy).initInscriptions();
+        // then: la méthode saveUtilisateursAndActivitesAndInscriptions() qui insère en base les objets utilisateurs, activités et inscriptions
+        verify(spy).saveUtilisateursAndActivitesAndInscriptions();
 
     }
 }

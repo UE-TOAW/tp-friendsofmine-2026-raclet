@@ -4,7 +4,11 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import java.util.Date;
 
+@Entity
 public class Inscription {
+
+    @Id @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
 
     @NotNull
     @ManyToOne
@@ -64,5 +68,13 @@ public class Inscription {
                 ", participant=" + participant +
                 ", activite=" + activite +
                 '}';
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 }
