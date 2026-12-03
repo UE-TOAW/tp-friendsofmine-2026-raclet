@@ -9,6 +9,8 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @RestController
 public class InscriptionController {
 
@@ -48,6 +50,14 @@ public class InscriptionController {
     @DeleteMapping(value = "/api/inscription/{id}")
     public void deleteInscription(@PathVariable("id") Long inscriptionId) {
         inscriptionService.deleteInscription(inscriptionId);
+    }
+
+    @GetMapping(value = "/api/inscription/search", produces = MediaType.APPLICATION_JSON_VALUE)
+    public List<Inscription> searchInscriptions(@RequestParam(value = "nom_utilisateur",required = false)String nomUtilisateur,
+                                                @RequestParam(value = "titre_activite",required = false)String titreActivite) {
+        if (nomUtilisateur == null && titreActivite == null)
+            return inscriptionService.findAllInscription();
+        return inscriptionService.findInscription(nomUtilisateur, titreActivite);
     }
 
     public ActiviteService getActiviteService() {
