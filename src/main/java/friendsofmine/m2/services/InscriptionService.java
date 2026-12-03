@@ -3,12 +3,9 @@ package friendsofmine.m2.services;
 import friendsofmine.m2.domain.Inscription;
 import friendsofmine.m2.repositories.InscriptionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
 
 @Service
 public class InscriptionService {
@@ -34,13 +31,12 @@ public class InscriptionService {
         return inscriptionRepository.count();
     }
 
-    public List<Inscription> findAllInscription() {
-        return StreamSupport.stream(inscriptionRepository.findAll().spliterator(), false)
-                .collect(Collectors.toList());
+    public Page<Inscription> findAllInscription(Pageable pageable) {
+        return inscriptionRepository.findAll(pageable);
     }
 
-    public ArrayList<Inscription> findInscription(String nom, String titre) {
-        return inscriptionRepository.findByParticipantNomOrActiviteTitreAllIgnoreCase(nom, titre);
+    public Page<Inscription> findInscription(String nom, String titre, Pageable pageable) {
+        return inscriptionRepository.findByParticipantNomOrActiviteTitreAllIgnoreCase(nom, titre, pageable);
     }
 
     public InscriptionRepository getInscriptionRepository() {

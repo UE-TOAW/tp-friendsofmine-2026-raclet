@@ -103,46 +103,52 @@ public class InscriptionControllerIntegrationTest {
         mockMvc.perform(get("/api/inscription/search"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(contentType))
-                .andExpect(jsonPath("$", hasSize((int)inscriptionService.countInscription())));
+                .andExpect(jsonPath("$.content", hasSize((int) inscriptionService.countInscription())));
     }
+
     @Test
     public void testSearchNomSimple() throws Exception {
-        mockMvc.perform(get("/api/inscription/search?nom_utilisateur=" + dataLoader.getThom().getNom()))
+        mockMvc.perform(get("/api/inscription/search")
+                        .param("nom_utilisateur", dataLoader.getThom().getNom()))
                 .andExpect(status().isOk())
-                .andExpect(content().contentType(contentType))
-                .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[0].participant.nom", is(dataLoader.getThom().getNom())))
-                .andExpect(jsonPath("$[1].participant.nom", is(dataLoader.getThom().getNom())))
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.content", hasSize(2)))
+                .andExpect(jsonPath("$.content[0].participant.nom", is(dataLoader.getThom().getNom())))
+                .andExpect(jsonPath("$.content[1].participant.nom", is(dataLoader.getThom().getNom())))
                 .andDo(print());
-        //.andExpect(jsonPath("$", hasSize(2))
     }
+
     @Test
     public void testSearchNomSimpleAvecCasse() throws Exception {
-        mockMvc.perform(get("/api/inscription/search?nom_utilisateur=" + dataLoader.getThom().getNom().toUpperCase()))
+        mockMvc.perform(get("/api/inscription/search")
+                        .param("nom_utilisateur", dataLoader.getThom().getNom().toUpperCase()))
                 .andExpect(status().isOk())
-                .andExpect(content().contentType(contentType))
-                .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[0].participant.nom", is(dataLoader.getThom().getNom())))
-                .andExpect(jsonPath("$[1].participant.nom", is(dataLoader.getThom().getNom())))
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.content", hasSize(2)))
+                .andExpect(jsonPath("$.content[0].participant.nom", is(dataLoader.getThom().getNom())))
+                .andExpect(jsonPath("$.content[1].participant.nom", is(dataLoader.getThom().getNom())))
                 .andDo(print());
     }
+
     @Test
     public void testSearchActiviteSimple() throws Exception {
-        mockMvc.perform(get("/api/inscription/search?titre_activite=" + dataLoader.getPingpong().getTitre()))
+        mockMvc.perform(get("/api/inscription/search")
+                        .param("titre_activite", dataLoader.getPingpong().getTitre()))
                 .andExpect(status().isOk())
-                .andExpect(content().contentType(contentType))
-                .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[0].activite.titre", is(dataLoader.getPingpong().getTitre())))
-                .andExpect(jsonPath("$[1].activite.titre", is(dataLoader.getPingpong().getTitre())))
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.content", hasSize(2)))
+                .andExpect(jsonPath("$.content[0].activite.titre", is(dataLoader.getPingpong().getTitre())))
+                .andExpect(jsonPath("$.content[1].activite.titre", is(dataLoader.getPingpong().getTitre())))
                 .andDo(print());
     }
+
     @Test
     public void testSearchNomEtActivite() throws Exception {
         mockMvc.perform(get("/api/inscription/search?nom_utilisateur=" + dataLoader.getThom().getNom()
                         + "&titre_activite=" +dataLoader.getPingpong().getTitre()))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(contentType))
-                .andExpect(jsonPath("$", hasSize(3)))
+                .andExpect(jsonPath("$.content", hasSize(3)))
                 .andDo(print());
     }
 
